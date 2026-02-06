@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学的思考とは何か｜準備テスト（第6〜10回）</title>
+<style>
+:root{
+  --primary:#1a237e;
+  --secondary:#3949ab;
+  --accent:#d32f2f;
+  --bg:#f5f5f5;
+  --white:#ffffff;
+  --ok:#2e7d32;
+  --ng:#c62828;
+  --muted:#6b7280;
+  --shadow:0 6px 18px rgba(0,0,0,.08);
+  --radius:14px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Yu Gothic UI','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;
+  background:var(--bg);
+  color:#333;
+  line-height:1.85;
+}
+
+/* ===== Topbar ===== */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(245,245,245,.88);
+  backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid #e5e7eb;
+}
+.topbar-inner{
+  max-width:980px;
+  margin:0 auto;
+  padding:10px 16px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand{display:flex; gap:10px; align-items:center; min-width:0}
+.badge{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  box-shadow:var(--shadow);
+  display:grid;place-items:center;
+  color:#fff;font-weight:900;
+}
+.brand-title{line-height:1.2; min-width:0}
+.brand-title .t1{font-weight:900; color:var(--primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.brand-title .t2{color:var(--muted); font-size:.9em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+.progress-wrap{
+  flex:1;
+  min-width:220px;
+  max-width:340px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.progress{
+  height:10px;
+  background:#e5e7eb;
+  border-radius:999px;
+  overflow:hidden;
+  flex:1;
+}
+.progress > div{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#42a5f5,var(--accent));
+}
+.progress-label{width:64px; text-align:right; font-size:.85em; color:var(--muted)}
+
+.actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.btn{
+  border:1px solid #e5e7eb;
+  background:#fff;
+  border-radius:999px;
+  padding:7px 12px;
+  font-size:.92em;
+  cursor:pointer;
+  transition:transform .05s, box-shadow .2s, background .2s;
+  box-shadow:0 1px 0 rgba(0,0,0,.03);
+}
+.btn:hover{background:#fafafa}
+.btn:active{transform:translateY(1px)}
+.btn.primary{border-color:transparent; background:var(--primary); color:#fff}
+.btn.primary:hover{background:#0d1260}
+.btn.danger{border-color:#fecaca; background:#fff; color:var(--accent)}
+.btn.danger:hover{background:#fff5f5}
+
+/* ===== Layout ===== */
+.container{max-width:980px; margin:0 auto; padding:18px 16px 88px}
+.hero{
+  background:var(--white);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px 18px 14px;
+  margin:16px 0 18px;
+  border:1px solid #e5e7eb;
+}
+h1{
+  font-size:1.9em;
+  color:var(--primary);
+  border-bottom:3px solid var(--secondary);
+  padding-bottom:10px;
+  margin:0 0 6px;
+  position:relative;
+}
+h1::after{content:''; position:absolute; left:0; bottom:-3px; width:110px; border-bottom:3px solid var(--accent)}
+
+.chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:10px}
+.chip{background:#f1f5f9; border:1px solid #e2e8f0; padding:6px 10px; border-radius:999px; color:#111827; font-size:.95em}
+.chip strong{color:var(--primary)}
+
+.filterbar{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:14px 0 6px;
+}
+.filter-btn{
+  border:1px solid #e5e7eb;
+  background:#fff;
+  border-radius:999px;
+  padding:8px 12px;
+  cursor:pointer;
+  font-weight:800;
+  color:#111827;
+}
+.filter-btn:hover{background:#fafafa}
+.filter-btn.active{background:#eef2ff; border-color:#c7d2fe; color:var(--primary)}
+
+.done{
+  display:none;
+  margin-top:14px;
+  border:1px solid #bbf7d0;
+  background:#f0fdf4;
+  border-radius:14px;
+  padding:12px 12px;
+}
+.done h3{margin:0 0 4px; color:var(--ok)}
+.done p{margin:0; color:#065f46}
+
+.section{
+  background:var(--white);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  border:1px solid #e5e7eb;
+  padding:14px 14px;
+  margin:18px 0;
+}
+.section-head{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  justify-content:space-between;
+  border-bottom:1px solid #e5e7eb;
+  padding-bottom:10px;
+  margin-bottom:12px;
+}
+.section-head h2{margin:0; color:var(--primary); font-size:1.25em}
+.meta{color:var(--muted); font-size:.95em; margin-top:4px}
+.section-score{
+  font-weight:900;
+  color:#111827;
+  background:#f8fafc;
+  border:1px solid #e2e8f0;
+  border-radius:999px;
+  padding:8px 12px;
+  min-width:70px;
+  text-align:center;
+}
+
+.q{
+  padding:14px;
+  border:1px solid #e5e7eb;
+  border-radius:14px;
+  margin:12px 0;
+  background:#fff;
+}
+.q-title{margin:0 0 6px; font-weight:900; color:#0f172a}
+.q-sub{margin:0 0 10px; color:var(--muted); font-size:.95em}
+
+.options{display:grid; gap:8px; margin:10px 0}
+.option{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  padding:10px 10px;
+  border:1px solid #e5e7eb;
+  border-radius:12px;
+  cursor:pointer;
+  background:#fff;
+}
+.option:hover{background:#fafafa}
+.option input{margin-top:4px}
+.option .txt{display:block}
+
+.controls{display:flex; gap:10px; align-items:center; margin-top:8px; flex-wrap:wrap}
+.check-btn{
+  border:none;
+  border-radius:999px;
+  padding:8px 16px;
+  background:var(--primary);
+  color:#fff;
+  font-weight:900;
+  cursor:pointer;
+}
+.check-btn:hover{opacity:.92}
+.small{color:var(--muted); font-size:.9em}
+
+.feedback{
+  display:none;
+  margin-top:10px;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #e5e7eb;
+}
+.feedback strong{display:block; margin-bottom:6px}
+.feedback .explain{color:#111827}
+.feedback.correct{display:block; background:#e8f5e9; border-color:#bbf7d0; color:var(--ok)}
+.feedback.wrong{display:block; background:#ffebee; border-color:#fecaca; color:var(--ng)}
+
+/* Floating score pill */
+.float-score{
+  position:fixed;
+  left:18px;
+  bottom:16px;
+  background:rgba(26,35,126,.92);
+  color:#fff;
+  border-radius:999px;
+  padding:10px 12px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(255,255,255,.18);
+  display:flex;
+  gap:10px;
+  align-items:center;
+  backdrop-filter:saturate(140%) blur(8px);
+}
+.float-score .big{font-weight:900}
+.float-score .muted{opacity:.85; font-size:.9em}
+
+@media (max-width: 720px){
+  .progress-wrap{display:none}
+  .float-score{left:14px; right:14px; justify-content:space-between}
+}
+</style>
+</head>
+
+<body>
+  <div class="topbar" role="banner" aria-label="上部ナビゲーション">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="badge" aria-hidden="true">Σ</div>
+        <div class="brand-title">
+          <div class="t1">準備テスト（第6〜10回）</div>
+          <div class="t2">各回4問｜概念を“言葉で説明できるか”を確認</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap" aria-label="進捗">
+        <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+        <div class="progress-label" id="barLabel">0/20</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="button" id="btnAll">全部表示</button>
+        <button class="btn" type="button" id="btnWrong">未正解だけ</button>
+        <button class="btn" type="button" id="btnTop">トップ</button>
+        <button class="btn danger" type="button" id="btnReset">リセット</button>
+        <button class="btn primary" type="button" id="btnNext" disabled title="全問解き終わると進めます">次の問題へ ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero" id="top">
+      <h1>数学的思考とは何か｜準備テスト（第6〜10回）</h1>
+      <p>
+        計算よりも「何を言っているか」。1問ずつ <b>解答する</b> を押すと判定と解説が出ます。<br>
+        ゴール：<b>勉強会前の実力測定</b>として、弱点の回をあぶり出すこと。
+      </p>
+      <div class="chips">
+        <div class="chip"><strong>全20問</strong>（5回×4問）</div>
+        <div class="chip">目標：<strong>15/20</strong> 以上ならかなり安心</div>
+        <div class="chip">コツ：迷ったら「定義」「なぜ必要か」「どこにつながるか」</div>
+      </div>
+
+      <div class="filterbar" aria-label="表示フィルター">
+        <button class="filter-btn active" data-filter="all" type="button">全部</button>
+        <button class="filter-btn" data-filter="6" type="button">第6回</button>
+        <button class="filter-btn" data-filter="7" type="button">第7回</button>
+        <button class="filter-btn" data-filter="8" type="button">第8回</button>
+        <button class="filter-btn" data-filter="9" type="button">第9回</button>
+        <button class="filter-btn" data-filter="10" type="button">第10回</button>
+      </div>
+
+      <div class="done" id="doneCard">
+        <h3>🎉 全問おつかれ！</h3>
+        <p id="doneText">スコアを集計しました。次の問題へ進めます。</p>
+      </div>
+    </div>
+
+    <!-- ========== Lecture 6 ========== -->
+    <section class="section" data-lecture="6" id="lec6">
+      <div class="section-head">
+        <div>
+          <h2>第6回：虚数と一般性</h2>
+          <div class="meta">虚数＝定義で導入された“形式”／一般性を守る／回転・波に強い</div>
+        </div>
+        <div class="section-score" id="secScore6">0/4</div>
+      </div>
+      <div class="section-body">
+        <div class="q" data-qid="6-1" data-ans="b">
+          <p class="q-title">Q6-1. 虚数が導入された本質的理由は？</p>
+          <p class="q-sub">「解が無い」を減らして、理論を“閉じる”。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q6_1" value="a"><span class="txt">計算を簡単にするため</span></label>
+            <label class="option"><input type="radio" name="q6_1" value="b"><span class="txt">方程式の一般性を保つため</span></label>
+            <label class="option"><input type="radio" name="q6_1" value="c"><span class="txt">現実世界を直接表すため</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：一般性・閉じた世界</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">「この操作をしたら解が出ない」が残ると理論が穴だらけ。虚数は穴埋めで一般性を守る。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 惜しい！</strong><div class="explain">狙いは“便利”よりも「方程式が解をもつ世界を拡張して一般性を守る」こと。</div></div>
+        </div>
+
+        <div class="q" data-qid="6-2" data-ans="b">
+          <p class="q-title">Q6-2. 虚数単位 i の定義は？</p>
+          <p class="q-sub">“ある”ことにする。数学はここが強い。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q6_2" value="a"><span class="txt">i² = 1</span></label>
+            <label class="option"><input type="radio" name="q6_2" value="b"><span class="txt">i² = -1</span></label>
+            <label class="option"><input type="radio" name="q6_2" value="c"><span class="txt">i = -1</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：定義・形式</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">i は「i²=-1 を満たすもの」として導入される。観測ではなく、定義が入口。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">虚数は“見えるから採用”ではなく「ルールとして置く」ことから始まる。</div></div>
+        </div>
+
+        <div class="q" data-qid="6-3" data-ans="b">
+          <p class="q-title">Q6-3. 虚数が物理学で重要になる理由は？</p>
+          <p class="q-sub">回転や波を、短い式で書ける。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q6_3" value="a"><span class="txt">現実に存在するから</span></label>
+            <label class="option"><input type="radio" name="q6_3" value="b"><span class="txt">波や回転を自然に表現できるから</span></label>
+            <label class="option"><input type="radio" name="q6_3" value="c"><span class="txt">数字が美しいから</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：回転・振動・指数</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">交流・波・量子など「位相」をもつ現象は、複素数でスッと書けて計算も扱いやすい。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">重要なのは“実在”より「回転や波の計算が整理される」こと。</div></div>
+        </div>
+
+        <div class="q" data-qid="6-4" data-ans="a">
+          <p class="q-title">Q6-4. 虚数に対する誤解として正しいのはどれ？</p>
+          <p class="q-sub">“想像上＝無意味”は、だいたい誤爆。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q6_4" value="a"><span class="txt">想像上で無意味な数</span></label>
+            <label class="option"><input type="radio" name="q6_4" value="b"><span class="txt">定義された数学的対象</span></label>
+            <label class="option"><input type="radio" name="q6_4" value="c"><span class="txt">計算可能な数</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：意味より有効性</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">「imaginary」は名前のミスリード。定義され、整合的に計算でき、役に立つ。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 惜しい！</strong><div class="explain">“誤解”は a。虚数は数学的に厳密で、現実のモデルにも効く。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Lecture 7 ========== -->
+    <section class="section" data-lecture="7" id="lec7">
+      <div class="section-head">
+        <div>
+          <h2>第7回：順序対と構造</h2>
+          <div class="meta">(x,y) を“1つの対象”として扱う／掛け算は法則を守るための設計</div>
+        </div>
+        <div class="section-score" id="secScore7">0/4</div>
+      </div>
+      <div class="section-body">
+        <div class="q" data-qid="7-1" data-ans="b">
+          <p class="q-title">Q7-1. 順序対 (x, y) は何を表す？</p>
+          <p class="q-sub">“2つの数”よりも“セットとしての対象”。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q7_1" value="a"><span class="txt">二つの独立した数</span></label>
+            <label class="option"><input type="radio" name="q7_1" value="b"><span class="txt">一つの新しい数学的対象</span></label>
+            <label class="option"><input type="radio" name="q7_1" value="c"><span class="txt">単なる並び</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：対象・構造</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">順序対は“まとまり”として1つのもの。ベクトルや複素数の入口になる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">単なる並びではなく、ルール（演算）まで含めて“対象”として扱うのがポイント。</div></div>
+        </div>
+
+        <div class="q" data-qid="7-2" data-ans="b">
+          <p class="q-title">Q7-2. 順序対の掛け算が特殊な理由は？</p>
+          <p class="q-sub">見た目の複雑さは、代償ではなく“必要経費”。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q7_2" value="a"><span class="txt">複雑にしたいから</span></label>
+            <label class="option"><input type="radio" name="q7_2" value="b"><span class="txt">代数法則を保つため</span></label>
+            <label class="option"><input type="radio" name="q7_2" value="c"><span class="txt">幾何を壊すため</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：交換・結合・分配</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">“ふつうの数”の良い性質（法則）を維持するように演算が設計されている。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 惜しい！</strong><div class="explain">目的は“カッコよさ”ではなく、既存の代数法則を守りながら世界を拡張すること。</div></div>
+        </div>
+
+        <div class="q" data-qid="7-3" data-ans="b">
+          <p class="q-title">Q7-3. 順序対の考えがつながる分野は？</p>
+          <p class="q-sub">(x,y) から、平面と回転が見えてくる。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q7_3" value="a"><span class="txt">微分</span></label>
+            <label class="option"><input type="radio" name="q7_3" value="b"><span class="txt">複素数・ベクトル</span></label>
+            <label class="option"><input type="radio" name="q7_3" value="c"><span class="txt">整数論</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：平面・回転・空間</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">順序対は“座標”にも“ベクトル”にも“複素数”にもなれる。世界が一気に広がる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">つながりが強いのは複素数とベクトル。どちらも「2つ組」を対象として扱う。</div></div>
+        </div>
+
+        <div class="q" data-qid="7-4" data-ans="b">
+          <p class="q-title">Q7-4. 順序対理解で最も重要な視点は？</p>
+          <p class="q-sub">「中身」より「ルール」を見る。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q7_4" value="a"><span class="txt">数の意味</span></label>
+            <label class="option"><input type="radio" name="q7_4" value="b"><span class="txt">構造として見ること</span></label>
+            <label class="option"><input type="radio" name="q7_4" value="c"><span class="txt">暗記</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：構造・演算</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">順序対は「どう動くか（演算）」で価値が決まる。構造を見ると理解が早い。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 惜しい！</strong><div class="explain">暗記で押すと崩れる。構造（ルール）を見て整理すると強い。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Lecture 8 ========== -->
+    <section class="section" data-lecture="8" id="lec8">
+      <div class="section-head">
+        <div>
+          <h2>第8回：座標幾何学</h2>
+          <div class="meta">幾何×代数＝数式で図形を扱う／軌跡＝条件を満たす点集合／方法の発明</div>
+        </div>
+        <div class="section-score" id="secScore8">0/4</div>
+      </div>
+      <div class="section-body">
+        <div class="q" data-qid="8-1" data-ans="b">
+          <p class="q-title">Q8-1. 座標幾何学の革命的点は？</p>
+          <p class="q-sub">図形が“計算対象”になる。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q8_1" value="a"><span class="txt">図を描ける</span></label>
+            <label class="option"><input type="radio" name="q8_1" value="b"><span class="txt">図形を数式で扱える</span></label>
+            <label class="option"><input type="radio" name="q8_1" value="c"><span class="txt">数を消した</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：統合・数式化</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">図形が方程式になり、代数の道具で処理できる。これが「幾何と代数の合体」。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">描けること自体より「図形を式として計算できる」ことが革命。</div></div>
+        </div>
+
+        <div class="q" data-qid="8-2" data-ans="b">
+          <p class="q-title">Q8-2. 軌跡とは何か？</p>
+          <p class="q-sub">“動き”が残す足跡というより、条件で切り取った集合。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q8_2" value="a"><span class="txt">点の集まり</span></label>
+            <label class="option"><input type="radio" name="q8_2" value="b"><span class="txt">条件を満たす点の集合</span></label>
+            <label class="option"><input type="radio" name="q8_2" value="c"><span class="txt">線分</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：集合・条件</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">「この条件を満たす点は全部どれ？」という問いに対して出てくる“点の集合”が軌跡。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 惜しい！</strong><div class="explain">軌跡は“適当な点の集まり”ではなく、条件で定まる点集合。</div></div>
+        </div>
+
+        <div class="q" data-qid="8-3" data-ans="b">
+          <p class="q-title">Q8-3. 直線を数式で表す利点は？</p>
+          <p class="q-sub">言い換え：図形が“計算できる対象”になる。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q8_3" value="a"><span class="txt">描きやすい</span></label>
+            <label class="option"><input type="radio" name="q8_3" value="b"><span class="txt">計算や予測が可能</span></label>
+            <label class="option"><input type="radio" name="q8_3" value="c"><span class="txt">覚えやすい</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：操作・推論</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">方程式にすると交点・距離などが“計算”で出せる。議論が機械的に進む。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">本質は“描きやすさ”よりも「計算で結論が出せる」こと。</div></div>
+        </div>
+
+        <div class="q" data-qid="8-4" data-ans="b">
+          <p class="q-title">Q8-4. デカルトの方法の核心は？</p>
+          <p class="q-sub">空間を“数の世界”に翻訳する。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q8_4" value="a"><span class="txt">図形の分類</span></label>
+            <label class="option"><input type="radio" name="q8_4" value="b"><span class="txt">空間の数値化</span></label>
+            <label class="option"><input type="radio" name="q8_4" value="c"><span class="txt">感覚的理解</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：座標・翻訳</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">“点を数で表す”発明で、幾何が代数の道具で動かせるようになった。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 惜しい！</strong><div class="explain">核心は空間を数値化して扱うこと。分類や感覚ではない。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Lecture 9 ========== -->
+    <section class="section" data-lecture="9" id="lec9">
+      <div class="section-head">
+        <div>
+          <h2>第9回：円錐曲線</h2>
+          <div class="meta">楕円・放物線・双曲線／焦点・準線で定義／二次形式で統一できる</div>
+        </div>
+        <div class="section-score" id="secScore9">0/4</div>
+      </div>
+      <div class="section-body">
+        <div class="q" data-qid="9-1" data-ans="b">
+          <p class="q-title">Q9-1. 円錐曲線が統一的に扱える理由は？</p>
+          <p class="q-sub">見た目が違っても、裏の骨格が同じ。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q9_1" value="a"><span class="txt">図形が似ている</span></label>
+            <label class="option"><input type="radio" name="q9_1" value="b"><span class="txt">二次方程式で表せる</span></label>
+            <label class="option"><input type="radio" name="q9_1" value="c"><span class="txt">名前が同じ</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：二次形式・統一</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">座標化すると、どれも「二次の式」で出てくる。だから分類も計算も一本化できる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">理由は“似てるから”ではなく、式にすると二次方程式という共通形が見えるから。</div></div>
+        </div>
+
+        <div class="q" data-qid="9-2" data-ans="b">
+          <p class="q-title">Q9-2. 焦点と準線の役割は？</p>
+          <p class="q-sub">円錐曲線を“距離のルール”で定義する。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q9_2" value="a"><span class="txt">描画用</span></label>
+            <label class="option"><input type="radio" name="q9_2" value="b"><span class="txt">定義条件</span></label>
+            <label class="option"><input type="radio" name="q9_2" value="c"><span class="txt">装飾</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：距離条件</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">点Pが「焦点までの距離」と「準線までの距離」の比を満たす, という条件で曲線が決まる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 惜しい！</strong><div class="explain">焦点・準線は“描くため”だけじゃなく、定義そのものを作るためにある。</div></div>
+        </div>
+
+        <div class="q" data-qid="9-3" data-ans="b">
+          <p class="q-title">Q9-3. 楕円・放物線・双曲線を分ける量は？</p>
+          <p class="q-sub">同じルールでも、比が変わると姿が変わる。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q9_3" value="a"><span class="txt">大きさ</span></label>
+            <label class="option"><input type="radio" name="q9_3" value="b"><span class="txt">離心率</span></label>
+            <label class="option"><input type="radio" name="q9_3" value="c"><span class="txt">面積</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：e</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">離心率 e が 0&lt;e&lt;1 なら楕円, e=1 なら放物線, e&gt;1 なら双曲線。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">分類のキーは“離心率”。見た目や面積ではない。</div></div>
+        </div>
+
+        <div class="q" data-qid="9-4" data-ans="b">
+          <p class="q-title">Q9-4. 円錐曲線理解で最重要なのは？</p>
+          <p class="q-sub">絵より先に、定義。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q9_4" value="a"><span class="txt">図を覚える</span></label>
+            <label class="option"><input type="radio" name="q9_4" value="b"><span class="txt">定義と構造</span></label>
+            <label class="option"><input type="radio" name="q9_4" value="c"><span class="txt">作図技術</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：条件→性質</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">焦点・準線や二次形式という“定義の骨格”を押さえると、性質が芋づる式に理解できる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 惜しい！</strong><div class="explain">図は大事だけど、覚えるより「定義が何を要求しているか」を言葉で説明できる方が強い。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Lecture 10 ========== -->
+    <section class="section" data-lecture="10" id="lec10">
+      <div class="section-head">
+        <div>
+          <h2>第10回：解析への橋渡し</h2>
+          <div class="meta">幾何→解析＝運動と変化を式で扱う／ケプラー／関数・連続が主役へ</div>
+        </div>
+        <div class="section-score" id="secScore10">0/4</div>
+      </div>
+      <div class="section-body">
+        <div class="q" data-qid="10-1" data-ans="b">
+          <p class="q-title">Q10-1. 幾何から解析への移行とは？</p>
+          <p class="q-sub">“形”から“変化”へ視点が移る。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q10_1" value="a"><span class="txt">図を捨てること</span></label>
+            <label class="option"><input type="radio" name="q10_1" value="b"><span class="txt">運動や変化を数式で扱うこと</span></label>
+            <label class="option"><input type="radio" name="q10_1" value="c"><span class="txt">計算量を増やすこと</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：変化・時間</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">天体の運動や落下など“動く現象”を、関数や方程式で追跡できるようになる流れ。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">図を捨てるのではなく、変化を式として扱うために道具立てが変わる。</div></div>
+        </div>
+
+        <div class="q" data-qid="10-2" data-ans="b">
+          <p class="q-title">Q10-2. ケプラーの法則が重要な理由は？</p>
+          <p class="q-sub">自然法則が“数学の言葉”で書けると示した。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q10_2" value="a"><span class="txt">天文学だから</span></label>
+            <label class="option"><input type="radio" name="q10_2" value="b"><span class="txt">自然法則を数学で表した</span></label>
+            <label class="option"><input type="radio" name="q10_2" value="c"><span class="txt">図が美しい</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：モデル・予測</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">観測から「法則」を抜き出し、数式で記述することで予測が可能になった代表例。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 惜しい！</strong><div class="explain">美しさは副産物。重要なのは“自然が数学で読める”と示したこと。</div></div>
+        </div>
+
+        <div class="q" data-qid="10-3" data-ans="b">
+          <p class="q-title">Q10-3. 関数の本質的意味は？</p>
+          <p class="q-sub">「入力が決まれば出力が決まる」という対応。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q10_3" value="a"><span class="txt">計算手順</span></label>
+            <label class="option"><input type="radio" name="q10_3" value="b"><span class="txt">入力と出力の対応関係</span></label>
+            <label class="option"><input type="radio" name="q10_3" value="c"><span class="txt">グラフ</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：対応・写像</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">関数は「関係そのもの」。グラフや手順は表現であって本体ではない。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">グラフは見える化。関数の本体は入力→出力の対応ルール。</div></div>
+        </div>
+
+        <div class="q" data-qid="10-4" data-ans="b">
+          <p class="q-title">Q10-4. 連続性が重要なのはなぜ？</p>
+          <p class="q-sub">“ちょっと変える”が意味を持つ世界にする。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q10_4" value="a"><span class="txt">滑らかだから</span></label>
+            <label class="option"><input type="radio" name="q10_4" value="b"><span class="txt">変化を追跡できるから</span></label>
+            <label class="option"><input type="radio" name="q10_4" value="c"><span class="txt">見た目が良いから</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：極限・微分の土台</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">連続だと「少しの変化」が少しの結果につながり、極限や微分で変化率を扱える。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 惜しい！</strong><div class="explain">見た目より、変化を数として追うための土台になることが重要。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <div style="height:12px"></div>
+  </div>
+
+  <div class="float-score" aria-label="現在スコア">
+    <div>
+      <div class="big" id="scoreNow">0/20</div>
+      <div class="muted" id="scoreHint">まずは第6回からどうぞ</div>
+    </div>
+    <button class="btn" type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})">▲</button>
+  </div>
+
+<script>
+const TOTAL = 20;
+const LECTURES = [6,7,8,9,10];
+
+function getSelectedValue(qEl){
+  const name = qEl.querySelector('input[type="radio"]')?.name;
+  if(!name) return null;
+  const checked = qEl.querySelector(`input[name="${CSS.escape(name)}"]:checked`);
+  return checked ? checked.value : null;
+}
+
+function lockQuestion(qEl){
+  qEl.querySelectorAll('input[type="radio"]').forEach(i => i.disabled = true);
+  const btn = qEl.querySelector('.check-btn');
+  if(btn){
+    btn.disabled = true;
+    btn.style.opacity = .55;
+    btn.style.cursor = 'not-allowed';
+  }
+}
+
+function showFeedback(qEl, ok){
+  const fbOk = qEl.querySelector('.feedback[data-explain="correct"]');
+  const fbNg = qEl.querySelector('.feedback[data-explain="wrong"]');
+  if(ok){
+    fbOk.classList.add('correct');
+    fbNg.classList.remove('wrong');
+  }else{
+    fbNg.classList.add('wrong');
+    fbOk.classList.remove('correct');
+  }
+}
+
+function updateScoreUI(){
+  const answered = document.querySelectorAll('.q[data-answered="1"]').length;
+  const correct = document.querySelectorAll('.q[data-correct="1"]').length;
+
+  const pct = Math.round((answered / TOTAL) * 100);
+  document.getElementById('bar').style.width = pct + '%';
+  document.getElementById('barLabel').textContent = `${correct}/${TOTAL}`;
+  document.getElementById('scoreNow').textContent = `${correct}/${TOTAL}`;
+
+  const hint = document.getElementById('scoreHint');
+  if(answered === 0){
+    hint.textContent = 'まずは第6回からどうぞ';
+  }else if(answered < TOTAL){
+    hint.textContent = `進捗 ${answered}/${TOTAL}（未回答が${TOTAL-answered}問）`;
+  }else{
+    if(correct >= 18) hint.textContent = 'かなり強い。勉強会で“教える側”もいける 🧠✨';
+    else if(correct >= 15) hint.textContent = '合格圏。間違えた回だけピンポイント復習！';
+    else if(correct >= 12) hint.textContent = 'あと一歩。第6〜8回を重点補強！';
+    else hint.textContent = '伸びしろ大。まず第6回（虚数）から丁寧に戻ろう！';
+  }
+
+  LECTURES.forEach(n => {
+    const sec = document.querySelector(`.section[data-lecture="${n}"]`);
+    if(!sec) return;
+    const qs = sec.querySelectorAll('.q');
+    let secCorrect = 0;
+    qs.forEach(q => { if(q.dataset.correct === '1') secCorrect++; });
+    const el = document.getElementById(`secScore${n}`);
+    if(el) el.textContent = `${secCorrect}/4`;
+  });
+
+  const btnNext = document.getElementById('btnNext');
+  const doneCard = document.getElementById('doneCard');
+  const doneText = document.getElementById('doneText');
+
+  if(answered === TOTAL){
+    btnNext.disabled = false;
+    btnNext.title = '次の問題（mondai3.html）へ進みます';
+    doneCard.style.display = 'block';
+    doneText.textContent = `スコア：${correct}/${TOTAL}。次の問題へ進めます。`;
+  }else{
+    btnNext.disabled = true;
+    btnNext.title = '全問解き終わると進めます';
+    doneCard.style.display = 'none';
+  }
+}
+
+function check(btn){
+  const qEl = btn.closest('.q');
+  if(!qEl || qEl.dataset.answered === '1') return;
+
+  const selected = getSelectedValue(qEl);
+  if(!selected){
+    btn.textContent = '選択してね';
+    setTimeout(()=> btn.textContent = '解答する', 700);
+    return;
+  }
+
+  const ans = qEl.dataset.ans;
+  const ok = (selected === ans);
+
+  qEl.dataset.answered = '1';
+  qEl.dataset.correct = ok ? '1' : '0';
+
+  showFeedback(qEl, ok);
+  lockQuestion(qEl);
+  updateScoreUI();
+}
+
+function resetAll(){
+  document.querySelectorAll('.q').forEach(q => {
+    q.dataset.answered = '0';
+    q.dataset.correct = '0';
+    q.querySelectorAll('input[type="radio"]').forEach(i => {
+      i.checked = false;
+      i.disabled = false;
+    });
+    q.querySelectorAll('.feedback').forEach(fb => fb.classList.remove('correct','wrong'));
+    const btn = q.querySelector('.check-btn');
+    if(btn){
+      btn.disabled = false;
+      btn.style.opacity = 1;
+      btn.style.cursor = 'pointer';
+      btn.textContent = '解答する';
+    }
+    q.style.display = '';
+  });
+  updateScoreUI();
+}
+
+function setFilter(filter){
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.filter-btn[data-filter="${filter}"]`)?.classList.add('active');
+
+  document.querySelectorAll('.section').forEach(sec => {
+    const lec = sec.dataset.lecture;
+    sec.style.display = (filter === 'all' || filter === lec) ? '' : 'none';
+  });
+}
+
+function showWrongOnly(){
+  document.querySelectorAll('.q').forEach(q => {
+    const answered = (q.dataset.answered === '1');
+    const correct = (q.dataset.correct === '1');
+    q.style.display = (!answered || !correct) ? '' : 'none';
+  });
+}
+
+function showAllQuestions(){
+  document.querySelectorAll('.q').forEach(q => q.style.display = '');
+}
+
+(function init(){
+  document.querySelectorAll('.q').forEach(q => { q.dataset.answered = '0'; q.dataset.correct = '0'; });
+  updateScoreUI();
+})();
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    showAllQuestions();
+    setFilter(btn.dataset.filter);
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+document.getElementById('btnReset').addEventListener('click', () => {
+  if(confirm('全てリセットします。OK？')) resetAll();
+});
+
+document.getElementById('btnTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+document.getElementById('btnAll').addEventListener('click', () => {
+  showAllQuestions();
+  setFilter('all');
+});
+
+document.getElementById('btnWrong').addEventListener('click', () => {
+  setFilter('all');
+  showWrongOnly();
+});
+
+document.getElementById('btnNext').addEventListener('click', () => {
+  if(document.getElementById('btnNext').disabled) return;
+  window.location.href = 'mondai3.html';
+});
+</script>
+</body>
+</html>

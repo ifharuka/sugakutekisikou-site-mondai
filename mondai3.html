@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>数学的思考とは何か｜準備テスト（第11〜15回・各4問）</title>
+<style>
+:root{
+  --bg:#f4f6f9;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --shadow:0 10px 30px rgba(0,0,0,.08);
+  --radius:16px;
+
+  --primary:#1565c0;
+  --primary2:#42a5f5;
+  --accent:#d32f2f;
+
+  --ok:#2e7d32;
+  --okbg:#e8f5e9;
+  --ng:#c62828;
+  --ngbg:#ffebee;
+
+  --chip:#eef2ff;
+  --chip2:#f1f5f9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+  line-height:1.7;
+}
+
+/* ===== Topbar ===== */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(244,246,249,.85);
+  backdrop-filter:saturate(140%) blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-inner{
+  max-width:980px;
+  margin:0 auto;
+  padding:10px 14px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand{display:flex; gap:10px; align-items:center; min-width:0;}
+.badge{
+  width:36px; height:36px; border-radius:12px;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff; font-weight:900;
+  display:grid; place-items:center;
+  box-shadow:0 8px 18px rgba(21,101,192,.25);
+}
+.brand-title{min-width:0;}
+.brand-title .t1{font-weight:900; color:var(--primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.brand-title .t2{font-size:.9em; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+
+.actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end;}
+.btn{
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:999px;
+  padding:8px 12px;
+  font-size:.92em;
+  cursor:pointer;
+  transition:transform .05s, background .2s, box-shadow .2s;
+  box-shadow:0 1px 0 rgba(0,0,0,.03);
+}
+.btn:hover{background:#fafafa}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--primary); border-color:transparent; color:#fff;}
+.btn.primary:hover{background:#0d47a1}
+.btn.danger{background:var(--accent); border-color:transparent; color:#fff;}
+.btn.danger:hover{background:#b71c1c}
+
+.progress-wrap{display:flex; align-items:center; gap:10px; min-width:220px;}
+.progress{
+  height:10px; width:180px; max-width:260px;
+  background:#e5e7eb; border-radius:999px; overflow:hidden;
+}
+.progress > div{
+  height:100%; width:0%;
+  background:linear-gradient(90deg,var(--primary2),var(--accent));
+}
+.progress-label{width:64px; text-align:right; font-size:.85em; color:var(--muted)}
+
+/* ===== Layout ===== */
+.container{max-width:980px; margin:0 auto; padding:16px 14px 60px;}
+.hero{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px 18px 14px;
+  margin:14px 0 16px;
+}
+.hero h1{
+  margin:0 0 8px;
+  font-size:1.65em;
+  color:var(--primary);
+}
+.hero p{margin:0; color:var(--muted)}
+
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+.chip{
+  background:var(--chip2);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:6px 10px;
+  font-size:.9em;
+  color:#374151;
+}
+.chip strong{color:var(--primary)}
+
+/* Filter row */
+.filterbar{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin:12px 0 14px;
+}
+.filter-btn{
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:999px;
+  padding:7px 10px;
+  font-size:.9em;
+  cursor:pointer;
+  transition:background .2s, border-color .2s;
+}
+.filter-btn:hover{background:#fafafa}
+.filter-btn.active{
+  background:var(--chip);
+  border-color:#c7d2fe;
+  color:#1f2937;
+  font-weight:800;
+}
+
+/* ===== Sections / Questions ===== */
+.section{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:0 6px 18px rgba(0,0,0,.05);
+  margin-bottom:16px;
+  overflow:hidden;
+}
+.section-head{
+  padding:14px 16px;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(135deg, rgba(21,101,192,.06), rgba(66,165,245,.05));
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  justify-content:space-between;
+}
+.section-head h2{
+  margin:0;
+  font-size:1.2em;
+  color:#0f172a;
+}
+.section-head .meta{
+  color:var(--muted);
+  font-size:.92em;
+  margin-top:2px;
+}
+.section-score{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:6px 10px;
+  font-size:.9em;
+  color:#111827;
+  white-space:nowrap;
+}
+.section-body{padding:14px 16px 6px;}
+
+.q{
+  padding:14px 0;
+  border-bottom:1px dashed #edf2f7;
+}
+.q:last-child{border-bottom:none}
+
+.q-title{
+  font-weight:900;
+  margin:0 0 10px;
+  font-size:1.03em;
+}
+.q-sub{margin:0 0 10px; color:var(--muted); font-size:.92em}
+
+.options{display:flex; flex-direction:column; gap:9px;}
+.option{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  padding:10px 12px;
+  border:2px solid #e5e7eb;
+  border-radius:12px;
+  cursor:pointer;
+  background:#fff;
+  transition:transform .04s, border-color .2s, background .2s;
+}
+.option:hover{background:#fafafa; border-color:#cbd5e1}
+.option:active{transform:translateY(1px)}
+.option input{margin-top:2px; transform:scale(1.15)}
+.option .txt{flex:1}
+
+.controls{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.check-btn{
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  padding:8px 14px;
+  border-radius:999px;
+  font-weight:900;
+  cursor:pointer;
+}
+.check-btn:hover{opacity:.92}
+.small{
+  font-size:.9em;
+  color:var(--muted);
+}
+
+.feedback{
+  margin-top:10px;
+  padding:12px 12px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  display:none;
+}
+.feedback.correct{display:block; background:var(--okbg); border-color:#c8e6c9; color:var(--ok)}
+.feedback.wrong{display:block; background:var(--ngbg); border-color:#ffcdd2; color:var(--ng)}
+.feedback strong{display:block; margin-bottom:4px; color:inherit}
+.feedback .explain{color:#1f2937}
+
+/* Floating score pill */
+.float-score{
+  position:fixed;
+  right:14px;
+  bottom:14px;
+  z-index:60;
+  background:rgba(17,24,39,.92);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;
+  padding:10px 14px;
+  box-shadow:0 10px 24px rgba(0,0,0,.22);
+  display:flex;
+  gap:10px;
+  align-items:center;
+  backdrop-filter:saturate(140%) blur(8px);
+}
+.float-score .big{font-weight:900}
+.float-score .muted{opacity:.85; font-size:.9em}
+
+@media (max-width: 720px){
+  .progress-wrap{display:none}
+  .float-score{left:14px; right:14px; justify-content:space-between}
+}
+</style>
+</head>
+
+<body>
+  <div class="topbar" role="banner" aria-label="上部ナビゲーション">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="badge" aria-hidden="true">数</div>
+        <div class="brand-title">
+          <div class="t1">準備テスト（第11〜15回）</div>
+          <div class="t2">各回4問｜概念を“言葉で説明できるか”を確認</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap" aria-label="進捗">
+        <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+        <div class="progress-label" id="barLabel">0/20</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="button" id="btnAll">全部表示</button>
+        <button class="btn" type="button" id="btnWrong">未正解だけ</button>
+        <button class="btn" type="button" id="btnTop">トップ</button>
+        <button class="btn danger" type="button" id="btnReset">リセット</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero" id="top">
+      <h1>数学的思考とは何か｜準備テスト（第11〜15回）</h1>
+      <p>
+        計算はほぼ不要。ポイントは「定義」「なぜ必要か」「どうつながるか」。
+        1問ずつ <b>解答する</b> を押すと解説が出ます。
+      </p>
+      <div class="chips">
+        <div class="chip"><strong>全20問</strong>（5回×4問）</div>
+        <div class="chip">目標：<strong>15/20</strong> 以上ならかなり安心</div>
+        <div class="chip">コツ：言葉があいまいなら、該当回の「10行まとめ」に戻る</div>
+      </div>
+
+      <div class="filterbar" aria-label="表示フィルター">
+        <button class="filter-btn active" data-filter="all" type="button">全部</button>
+        <button class="filter-btn" data-filter="11" type="button">第11回</button>
+        <button class="filter-btn" data-filter="12" type="button">第12回</button>
+        <button class="filter-btn" data-filter="13" type="button">第13回</button>
+        <button class="filter-btn" data-filter="14" type="button">第14回</button>
+        <button class="filter-btn" data-filter="15" type="button">第15回</button>
+      </div>
+    </div>
+
+    <!-- ========== Lecture 11 ========== -->
+    <section class="section" data-lecture="11" id="lec11">
+      <div class="section-head">
+        <div>
+          <h2>第11回：周期性と三角関数（フーリエ解析まで）</h2>
+          <div class="meta">周期・周波数・振幅／単位円でsin・cosを定義／複雑な波＝sin・cosの足し算</div>
+        </div>
+        <div class="section-score" id="secScore11">0/4</div>
+      </div>
+
+      <div class="section-body">
+        <!-- 11-1 -->
+        <div class="q" data-qid="11-1" data-ans="b">
+          <p class="q-title">Q11-1. 周期性（periodicity）が科学にとって重要な理由としていちばん近いのは？</p>
+          <p class="q-sub">「昨日の経験が、明日の予測に効く」ための土台。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q11_1" value="a"><span class="txt">周期性があると、数学の計算が楽になるから。</span></label>
+            <label class="option"><input type="radio" name="q11_1" value="b"><span class="txt">同じようなことが繰り返されるから、観測から未来を予測できるようになるから。</span></label>
+            <label class="option"><input type="radio" name="q11_1" value="c"><span class="txt">周期性がある現象は、必ず単純で例外がないから。</span></label>
+          </div>
+          <div class="controls">
+            <button class="check-btn" type="button" onclick="check(this)">解答する</button>
+            <span class="small">キーワード：規則性・予測・科学の成立</span>
+          </div>
+          <div class="feedback" data-explain="correct">
+            <strong>✅ 正解！</strong>
+            <div class="explain">周期性や規則性があると、観測結果を“再利用”できるので、科学や予測が成立する。</div>
+          </div>
+          <div class="feedback" data-explain="wrong">
+            <strong>❌ 惜しい！</strong>
+            <div class="explain">狙いは「計算が楽」ではなく、経験が未来の予測に使えること（規則性がない世界だと科学が崩れる）。</div>
+          </div>
+        </div>
+
+        <!-- 11-2 -->
+        <div class="q" data-qid="11-2" data-ans="c">
+          <p class="q-title">Q11-2. 単位円で sin と cos を定義するとき、角度 θ に対応する値として正しいのは？</p>
+          <p class="q-sub">「円運動」を言葉でつかむ。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q11_2" value="a"><span class="txt">sinθ は半径、cosθ は直径。</span></label>
+            <label class="option"><input type="radio" name="q11_2" value="b"><span class="txt">sinθ は角度そのもの、cosθ は角度の逆数。</span></label>
+            <label class="option"><input type="radio" name="q11_2" value="c"><span class="txt">単位円上の点 (x,y) を使って、cosθ＝x、sinθ＝y とみなす。</span></label>
+          </div>
+          <div class="controls">
+            <button class="check-btn" type="button" onclick="check(this)">解答する</button>
+            <span class="small">キーワード：単位円・座標・円運動</span>
+          </div>
+          <div class="feedback" data-explain="correct">
+            <strong>✅ 正解！</strong>
+            <div class="explain">単位円を回る点の座標が (cosθ, sinθ)。「三角形の道具」から「波の言語」へ視点が移る。</div>
+          </div>
+          <div class="feedback" data-explain="wrong">
+            <strong>❌ 不正解。</strong>
+            <div class="explain">単位円では“角度→座標”の対応を作るのが肝。cos は x、sin は y。</div>
+          </div>
+        </div>
+
+        <!-- 11-3 -->
+        <div class="q" data-qid="11-3" data-ans="a">
+          <p class="q-title">Q11-3. 周期関数としての sin・cos の特徴はどれ？</p>
+          <p class="q-sub">同じ形が一定間隔でくり返される。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q11_3" value="a"><span class="txt">一定の幅だけずらしても、同じ値のパターンが繰り返される。</span></label>
+            <label class="option"><input type="radio" name="q11_3" value="b"><span class="txt">値が必ず増え続ける（単調増加）。</span></label>
+            <label class="option"><input type="radio" name="q11_3" value="c"><span class="txt">一度 0 になったら二度と 0 にならない。</span></label>
+          </div>
+          <div class="controls">
+            <button class="check-btn" type="button" onclick="check(this)">解答する</button>
+            <span class="small">キーワード：周期 T、繰り返し</span>
+          </div>
+          <div class="feedback" data-explain="correct">
+            <strong>✅ 正解！</strong>
+            <div class="explain">周期関数は「f(x+T)=f(x)」みたいに“ずらして同じ”が起きる。自然界のリズムを記述するのに強い。</div>
+          </div>
+          <div class="feedback" data-explain="wrong">
+            <strong>❌ 不正解。</strong>
+            <div class="explain">sin・cos は増え続けないし、0 にも何度もなる。ポイントは「ずらしても同じ」。</div>
+          </div>
+        </div>
+
+        <!-- 11-4 -->
+        <div class="q" data-qid="11-4" data-ans="b">
+          <p class="q-title">Q11-4. フーリエ解析の「核心」をいちばん正しく言い換えると？</p>
+          <p class="q-sub">“複雑を基本部品に分解する”の完成形。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q11_4" value="a"><span class="txt">どんな関数も、有限個の多項式で完全に表せる。</span></label>
+            <label class="option"><input type="radio" name="q11_4" value="b"><span class="txt">どんな周期的な波も、周波数の違う sin・cos の重ね合わせ（足し算）で表せる。</span></label>
+            <label class="option"><input type="radio" name="q11_4" value="c"><span class="txt">sin と cos は本来同じなので、片方だけあれば十分である。</span></label>
+          </div>
+          <div class="controls">
+            <button class="check-btn" type="button" onclick="check(this)">解答する</button>
+            <span class="small">キーワード：基本波＋倍音、重ね合わせ</span>
+          </div>
+          <div class="feedback" data-explain="correct">
+            <strong>✅ 正解！</strong>
+            <div class="explain">「複雑な周期波＝いろんな周波数の sin・cos の足し算」。音色が“基本波＋倍音”で説明できるのもこの発想。</div>
+          </div>
+          <div class="feedback" data-explain="wrong">
+            <strong>❌ 不正解。</strong>
+            <div class="explain">フーリエは多項式ではなく、sin・cos（波）で分解する話。周期波の重ね合わせがポイント。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Lecture 12 ========== -->
+    <section class="section" data-lecture="12" id="lec12">
+      <div class="section-head">
+        <div>
+          <h2>第12回：級数と極限（無限を“判定”する）</h2>
+          <div class="meta">列と級数／部分和で無限を扱う／εでの極限／収束・発散／等比級数と調和級数／オイラーの公式</div>
+        </div>
+        <div class="section-score" id="secScore12">0/4</div>
+      </div>
+
+      <div class="section-body">
+        <!-- 12-1 -->
+        <div class="q" data-qid="12-1" data-ans="b">
+          <p class="q-title">Q12-1. 「級数（無限の足し算）」を数学的に扱うときの基本作法は？</p>
+          <p class="q-sub">無限はそのまま触れないので、手前から確かめる。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q12_1" value="a"><span class="txt">最後の項まで足し切ってから、合計があるかを決める。</span></label>
+            <label class="option"><input type="radio" name="q12_1" value="b"><span class="txt">部分和（途中までの合計）の極限があるかを見る。</span></label>
+            <label class="option"><input type="radio" name="q12_1" value="c"><span class="txt">項が 0 に近づけば、必ず収束だと決めてよい。</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：部分和、極限</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">無限級数は「部分和の列」が収束するかで判定する。無限を“判定可能”にする工夫。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">無限の最後は存在しない。だから部分和の極限で判断する。項→0 だけでは足りない。</div></div>
+        </div>
+
+        <!-- 12-2 -->
+        <div class="q" data-qid="12-2" data-ans="c">
+          <p class="q-title">Q12-2. 「極限を ε（誤差）で考える」感覚として近いのは？</p>
+          <p class="q-sub">“どれだけ厳しい誤差要求でも、最後はクリアできる”。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q12_2" value="a"><span class="txt">誤差は常に 0 でないといけない。</span></label>
+            <label class="option"><input type="radio" name="q12_2" value="b"><span class="txt">誤差 ε は固定の数で、途中で変えてはいけない。</span></label>
+            <label class="option"><input type="radio" name="q12_2" value="c"><span class="txt">どんな小さい ε を指定されても、十分先に行けば誤差が ε 未満になる。</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：ε、十分大きいN</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">極限は「誤差要求に対して、いつかは必ず満たせる」状態。言葉で言えると強い。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">極限は誤差を 0 に“する”話ではなく、「いくらでも小さくできる」話。ε は要求として自由に選ばれる。</div></div>
+        </div>
+
+        <!-- 12-3 -->
+        <div class="q" data-qid="12-3" data-ans="a">
+          <p class="q-title">Q12-3. 「項が 0 に近づく」だけでは収束が保証されない例として有名なのは？</p>
+          <p class="q-sub">直感の罠を踏み抜くやつ。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q12_3" value="a"><span class="txt">調和級数 1 + 1/2 + 1/3 + 1/4 + …</span></label>
+            <label class="option"><input type="radio" name="q12_3" value="b"><span class="txt">等比級数 1 + 1/2 + 1/4 + 1/8 + …</span></label>
+            <label class="option"><input type="radio" name="q12_3" value="c"><span class="txt">有限和 1 + 2 + 3</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：調和級数は発散</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">1/n は 0 に近づくのに、合計は無限に増えていく（発散）。「項→0」は必要条件だが十分条件ではない。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">等比級数（比が |r|<1）は収束する代表例。罠として有名なのは調和級数。</div></div>
+        </div>
+
+        <!-- 12-4 -->
+        <div class="q" data-qid="12-4" data-ans="b">
+          <p class="q-title">Q12-4. オイラーの公式が示す「一番大きい合流点」は？</p>
+          <p class="q-sub">指数関数と三角関数が、同じ世界の別表現になる。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q12_4" value="a"><span class="txt">指数関数は三角関数より“正しい”と証明した。</span></label>
+            <label class="option"><input type="radio" name="q12_4" value="b"><span class="txt">指数（exp）と三角（sin・cos）が、級数を通して一本につながる。</span></label>
+            <label class="option"><input type="radio" name="q12_4" value="c"><span class="txt">三角関数は図形だけの道具で、解析学とは無関係だと分かる。</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：指数と三角がひとつの世界</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">級数で exp・sin・cos を定義すると、オイラーの公式で“指数と三角”が統一される。解析が一気に強くなる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">オイラーの公式は優劣じゃなく統一の話。三角関数は“波の言語”として解析に深く入り込む。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Lecture 13 ========== -->
+    <section class="section" data-lecture="13" id="lec13">
+      <div class="section-head">
+        <div>
+          <h2>第13回：微分法（無限小の排除と極限）</h2>
+          <div class="meta">変化率／平均→瞬間へ／接線の傾き／h→0 の極限で定義（h=0 にはしない）</div>
+        </div>
+        <div class="section-score" id="secScore13">0/4</div>
+      </div>
+
+      <div class="section-body">
+        <!-- 13-1 -->
+        <div class="q" data-qid="13-1" data-ans="c">
+          <p class="q-title">Q13-1. 微分の“出発点”として最も近いのは？</p>
+          <p class="q-sub">まずは平均の変化率、そこから瞬間へ。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q13_1" value="a"><span class="txt">面積を求める方法。</span></label>
+            <label class="option"><input type="radio" name="q13_1" value="b"><span class="txt">数を素因数分解する方法。</span></label>
+            <label class="option"><input type="radio" name="q13_1" value="c"><span class="txt">「どれくらいの勢いで変わっているか（変化率）」を求める考え方。</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：速度＝距離の変化率</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">速度が距離の変化率であるように、微分は「変化の勢い」をつかむ道具。自然現象の記述に直結する。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">微分は“変化”の話。面積は積分（兄弟分野）で、素因数分解は別領域。</div></div>
+        </div>
+
+        <!-- 13-2 -->
+        <div class="q" data-qid="13-2" data-ans="a">
+          <p class="q-title">Q13-2. 接線の傾きを考えるとき、なぜ「割り算で 0 を割る」問題が出る？</p>
+          <p class="q-sub">2点の傾き→点を近づける→分母が小さくなる。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q13_2" value="a"><span class="txt">2点の間隔 h を 0 にしたいので、(f(x+h)-f(x))/h の分母が 0 になりうるから。</span></label>
+            <label class="option"><input type="radio" name="q13_2" value="b"><span class="txt">接線は必ず水平なので、割り算が不要になるから。</span></label>
+            <label class="option"><input type="radio" name="q13_2" value="c"><span class="txt">曲線は点が無限個あるので、割り算が禁止されるから。</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：差分商、h</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">傾きは「変化量/横の差」。点を一致させると分母が 0 に近づく。そこで極限が必要になる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">問題は“点を近づけると分母が0に近づく”こと。だから「h=0 にしないで h→0 を見る」。</div></div>
+        </div>
+
+        <!-- 13-3 -->
+        <div class="q" data-qid="13-3" data-ans="b">
+          <p class="q-title">Q13-3. 「無限小」をそのまま使わず、極限で微分を定義する利点は？</p>
+          <p class="q-sub">ふわっとした直感を、ルールで固定する。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q13_3" value="a"><span class="txt">計算が必ず暗算になる。</span></label>
+            <label class="option"><input type="radio" name="q13_3" value="b"><span class="txt">「0 ではないが限りなく小さい」みたいな曖昧さを避け、論理を厳密にできる。</span></label>
+            <label class="option"><input type="radio" name="q13_3" value="c"><span class="txt">グラフが描けなくなるので、図形の直感を捨てられる。</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：厳密化、無限小の排除</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">「無限に小さい数」は便利だけど曖昧。極限を使うと“誤差のルール”として定義できて、数学が強くなる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">極限の利点は暗算や図形否定ではなく、曖昧さを避けて厳密にできること。</div></div>
+        </div>
+
+        <!-- 13-4 -->
+        <div class="q" data-qid="13-4" data-ans="c">
+          <p class="q-title">Q13-4. 微分係数を極限で書くとき、正しい態度はどれ？</p>
+          <p class="q-sub">「h を 0 にする」ではなく「h を 0 に近づける」。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q13_4" value="a"><span class="txt">h を最初から 0 にして (f(x+h)-f(x))/h を計算する。</span></label>
+            <label class="option"><input type="radio" name="q13_4" value="b"><span class="txt">h を 0 に近づける必要はなく、適当な小さい値で固定する。</span></label>
+            <label class="option"><input type="radio" name="q13_4" value="c"><span class="txt">h は 0 ではないまま、h→0 の極限として差分商を評価する。</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：h→0、差分商</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">h=0 は割り算できない。だから「h は 0 じゃないまま、限りなく近づける」ことで瞬間の傾きを掴む。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">“0 にする”のではなく“0 に近づける”。ここを言葉で説明できると微分が本当に分かってる。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Lecture 14 ========== -->
+    <section class="section" data-lecture="14" id="lec14">
+      <div class="section-head">
+        <div>
+          <h2>第14回：幾何学・量・そして学習への助言</h2>
+          <div class="meta">幾何＝図形ではなく関係のパターン／計測＝空間と数の橋／量の公理→ベクトル空間／時間と周期性</div>
+        </div>
+        <div class="section-score" id="secScore14">0/4</div>
+      </div>
+
+      <div class="section-body">
+        <!-- 14-1 -->
+        <div class="q" data-qid="14-1" data-ans="a">
+          <p class="q-title">Q14-1. この回での「幾何学」の捉え方として正しいのは？</p>
+          <p class="q-sub">色や材質を捨てて、関係だけ残す。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q14_1" value="a"><span class="txt">図形そのものより、位置関係などの“関係のパターン”を扱う学問。</span></label>
+            <label class="option"><input type="radio" name="q14_1" value="b"><span class="txt">定規とコンパスで絵を上手く描く学問。</span></label>
+            <label class="option"><input type="radio" name="q14_1" value="c"><span class="txt">長さと重さだけを扱い、形は扱わない学問。</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：関係のパターン</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">幾何は「どこにあるか」「どうつながるか」を残す学問。素材や色などは“無視する”のが強さ。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">この回の幾何は“絵の技術”ではなく、関係性の抽象。定規・コンパスは入口にすぎない。</div></div>
+        </div>
+
+        <!-- 14-2 -->
+        <div class="q" data-qid="14-2" data-ans="b">
+          <p class="q-title">Q14-2. 計測（measurement）が「空間と数をつなぐ橋」と呼ばれる理由は？</p>
+          <p class="q-sub">図形の性質が“数の関係”になる。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q14_2" value="a"><span class="txt">計測をすると、図形がすべて円になるから。</span></label>
+            <label class="option"><input type="radio" name="q14_2" value="b"><span class="txt">長さ・面積・角度などを数で表せると、幾何の問題を数の計算として扱えるから。</span></label>
+            <label class="option"><input type="radio" name="q14_2" value="c"><span class="txt">計測は誤差があるので、数学を使わずに済むから。</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：単位、数の関係</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">単位を決めて数に落とすと、空間の話を“数の関係式”に変換できる。これが橋。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">橋の意味は「図形→数」への翻訳。誤差があるから捨てる、ではなく誤差込みで扱うための基盤。</div></div>
+        </div>
+
+        <!-- 14-3 -->
+        <div class="q" data-qid="14-3" data-ans="c">
+          <p class="q-title">Q14-3. 「量」を数学で扱うために必要だと強調されたのは？</p>
+          <p class="q-sub">“自然っぽい”を、ルール（公理）として固定する。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q14_3" value="a"><span class="txt">量はすべて整数でなければならない。</span></label>
+            <label class="option"><input type="radio" name="q14_3" value="b"><span class="txt">量は図形だけで表せばよい（数は不要）。</span></label>
+            <label class="option"><input type="radio" name="q14_3" value="c"><span class="txt">足し算などの演算が満たすべきルール（交換・結合など）を公理として置く。</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：公理、ベクトル空間</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">長さや質量を“量”として扱うには、足し算のルール（公理）を明示する。考え方はベクトル空間に近い。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">量を数学にするには、演算ルールを固定するのが大事。整数縛りでも図形縛りでもない。</div></div>
+        </div>
+
+        <!-- 14-4 -->
+        <div class="q" data-qid="14-4" data-ans="a">
+          <p class="q-title">Q14-4. 「時間」を量として測るときの基本発想は？</p>
+          <p class="q-sub">時間の“ものさし”は、繰り返しで作る。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q14_4" value="a"><span class="txt">周期的な現象（振り子・原子時計など）の繰り返し回数で測る。</span></label>
+            <label class="option"><input type="radio" name="q14_4" value="b"><span class="txt">時間は目に見えないので、数学では扱えない。</span></label>
+            <label class="option"><input type="radio" name="q14_4" value="c"><span class="txt">時間は空間と無関係で、計測とはつながらない。</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：周期性、尺度</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">「繰り返し」をカウントして時間を数に落とす。第11回の周期性と、第14回の量が合流する地点。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">時間は数学で扱える。むしろ周期性と計測が合わさって時間の尺度ができる。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Lecture 15 ========== -->
+    <section class="section" data-lecture="15" id="lec15">
+      <div class="section-head">
+        <div>
+          <h2>第15回：まとめと展望（公理・構造・圏論で見る“関係性”）</h2>
+          <div class="meta">ホワイトヘッドの芯／ヒルベルトの公理的方法／ブルバキの構造／圏論の矢印／数学的思考＝関係を見る</div>
+        </div>
+        <div class="section-score" id="secScore15">0/4</div>
+      </div>
+
+      <div class="section-body">
+        <!-- 15-1 -->
+        <div class="q" data-qid="15-1" data-ans="b">
+          <p class="q-title">Q15-1. 第15回で示された「数学の芯」として最も象徴的なのは？</p>
+          <p class="q-sub">ホワイトヘッドの見取り図。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q15_1" value="a"><span class="txt">「暗算の速さ」</span></label>
+            <label class="option"><input type="radio" name="q15_1" value="b"><span class="txt">「任意の／ある／変数」という、一般性を支える言葉の骨格。</span></label>
+            <label class="option"><input type="radio" name="q15_1" value="c"><span class="txt">「図形の正確な作図」</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：任意の・ある・変数</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">数学は「一般に言える形」を作る。その骨格が「任意の／ある／変数」。古典の芯として強い。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">第15回は技能より“考え方”。骨格の言葉（任意の/ある/変数）がテーマ。</div></div>
+        </div>
+
+        <!-- 15-2 -->
+        <div class="q" data-qid="15-2" data-ans="a">
+          <p class="q-title">Q15-2. ヒルベルトの公理的方法の近い説明はどれ？</p>
+          <p class="q-sub">対象の正体より、関係（ルール）を重視する。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q15_2" value="a"><span class="txt">対象の“中身”を決め打ちせず、公理（関係）だけで理論の骨組みを作る。</span></label>
+            <label class="option"><input type="radio" name="q15_2" value="b"><span class="txt">必ず図形の直感（絵）に頼って証明する。</span></label>
+            <label class="option"><input type="radio" name="q15_2" value="c"><span class="txt">計算を禁止し、言葉だけで数学をする。</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：直感を捨てる、公理＝関係</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">公理的方法は「テーブル・椅子・ビールジョッキ」でもOKな世界観。正体より“つながり方”を固定する。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">公理的方法は直感依存を減らす方向。計算禁止でもなく、関係をルールとして置くのが核心。</div></div>
+        </div>
+
+        <!-- 15-3 -->
+        <div class="q" data-qid="15-3" data-ans="c">
+          <p class="q-title">Q15-3. 圏論（Category Theory）の説明としてこの回のノリに合うのは？</p>
+          <p class="q-sub">“対象”より“矢印（射）”が主役。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q15_3" value="a"><span class="txt">数の種類を増やしていく学問。</span></label>
+            <label class="option"><input type="radio" name="q15_3" value="b"><span class="txt">図形を細かく分類する学問。</span></label>
+            <label class="option"><input type="radio" name="q15_3" value="c"><span class="txt">対象そのものより、対象同士の対応（写像・矢印）を重視して統一する考え方。</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：射、関手、自然変換</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">圏論は“矢印が主役”。関手は翻訳機、自然変換は翻訳の整合性…みたいに「つなぎ方」で世界を束ねる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">圏論は分類増殖ではなく、対応（矢印）で統一する話。対象より関係に寄っていく。</div></div>
+        </div>
+
+        <!-- 15-4 -->
+        <div class="q" data-qid="15-4" data-ans="b">
+          <p class="q-title">Q15-4. 第15回の結論として最も近いのは？</p>
+          <p class="q-sub">数学的思考＝関係性のパターンを見る力。</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q15_4" value="a"><span class="txt">数学は抽象的すぎるので、現実にはあまり役に立たない。</span></label>
+            <label class="option"><input type="radio" name="q15_4" value="b"><span class="txt">数学は抽象だからこそ、広い現実に当たり、関係性のパターンを見抜く武器になる。</span></label>
+            <label class="option"><input type="radio" name="q15_4" value="c"><span class="txt">数学の進歩は、実用性だけを追いかけたときに最も起きる。</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：抽象・関係性・好奇心</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">抽象は“削る”から強い。何が同じ構造かが見えると、知識を移植できる。好奇心が雪崩を起こす、という締め。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">結論は「抽象＝弱い」ではなく「抽象＝広く当たる」。進歩は実用一本槍より自由な探求から起きがち。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <div style="height:12px"></div>
+  </div>
+
+  <div class="float-score" aria-label="現在スコア">
+    <div class="big" id="scoreNow">0/20</div>
+    <div class="muted" id="scoreHint">まずは第11回からどうぞ</div>
+    <button class="btn primary" type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})">▲</button>
+  </div>
+
+<script>
+const TOTAL = 20;
+
+function getSelectedValue(qEl){
+  const name = qEl.querySelector('input[type="radio"]')?.name;
+  if(!name) return null;
+  const checked = qEl.querySelector(`input[name="${CSS.escape(name)}"]:checked`);
+  return checked ? checked.value : null;
+}
+
+function lockQuestion(qEl){
+  qEl.querySelectorAll('input[type="radio"]').forEach(i => i.disabled = true);
+  const btn = qEl.querySelector('.check-btn');
+  if(btn){ btn.disabled = true; btn.style.opacity = .55; btn.style.cursor = 'not-allowed'; }
+}
+
+function showFeedback(qEl, ok){
+  const fbOk = qEl.querySelector('.feedback[data-explain="correct"]');
+  const fbNg = qEl.querySelector('.feedback[data-explain="wrong"]');
+  if(ok){
+    fbOk.classList.add('correct');
+    fbNg.classList.remove('wrong');
+  }else{
+    fbNg.classList.add('wrong');
+    fbOk.classList.remove('correct');
+  }
+}
+
+function updateScoreUI(){
+  const answered = document.querySelectorAll('.q[data-answered="1"]').length;
+  const correct = document.querySelectorAll('.q[data-correct="1"]').length;
+
+  // top progress
+  const pct = Math.round((answered / TOTAL) * 100);
+  document.getElementById('bar').style.width = pct + '%';
+  document.getElementById('barLabel').textContent = `${correct}/${TOTAL}`;
+
+  // floating
+  document.getElementById('scoreNow').textContent = `${correct}/${TOTAL}`;
+
+  // hint
+  const hint = document.getElementById('scoreHint');
+  if(answered === 0){
+    hint.textContent = 'まずは第11回からどうぞ';
+  }else if(answered < TOTAL){
+    hint.textContent = `進捗 ${answered}/${TOTAL}（未回答が${TOTAL-answered}問）`;
+  }else{
+    if(correct >= 18) hint.textContent = 'かなり強い。安心して試験へ 🧠✨';
+    else if(correct >= 15) hint.textContent = '合格圏。弱点だけ戻って補強！';
+    else if(correct >= 12) hint.textContent = 'あと一歩。間違えた回の10行まとめへ！';
+    else hint.textContent = 'ここから伸びる。まずは第11〜13回を復習！';
+  }
+
+  // section score
+  [11,12,13,14,15].forEach(n => {
+    const sec = document.querySelector(`.section[data-lecture="${n}"]`);
+    const qs = sec.querySelectorAll('.q');
+    let secCorrect = 0;
+    qs.forEach(q => { if(q.dataset.correct === '1') secCorrect++; });
+    document.getElementById(`secScore${n}`).textContent = `${secCorrect}/4`;
+  });
+}
+
+function check(btn){
+  const qEl = btn.closest('.q');
+  if(!qEl || qEl.dataset.answered === '1') return;
+
+  const selected = getSelectedValue(qEl);
+  if(!selected){
+    // gentle nudge
+    btn.textContent = '選択してね';
+    setTimeout(()=> btn.textContent = '解答する', 700);
+    return;
+  }
+
+  const ans = qEl.dataset.ans;
+  const ok = (selected === ans);
+
+  qEl.dataset.answered = '1';
+  qEl.dataset.correct = ok ? '1' : '0';
+
+  showFeedback(qEl, ok);
+  lockQuestion(qEl);
+  updateScoreUI();
+}
+
+function resetAll(){
+  document.querySelectorAll('.q').forEach(q => {
+    q.dataset.answered = '0';
+    q.dataset.correct = '0';
+    q.querySelectorAll('input[type="radio"]').forEach(i => {
+      i.checked = false;
+      i.disabled = false;
+    });
+    q.querySelectorAll('.feedback').forEach(fb => {
+      fb.classList.remove('correct','wrong');
+    });
+    const btn = q.querySelector('.check-btn');
+    if(btn){
+      btn.disabled = false;
+      btn.style.opacity = 1;
+      btn.style.cursor = 'pointer';
+      btn.textContent = '解答する';
+    }
+  });
+  updateScoreUI();
+}
+
+function setFilter(filter){
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.filter-btn[data-filter="${filter}"]`)?.classList.add('active');
+
+  document.querySelectorAll('.section').forEach(sec => {
+    const lec = sec.dataset.lecture;
+    sec.style.display = (filter === 'all' || filter === lec) ? '' : 'none';
+  });
+}
+
+function showWrongOnly(){
+  document.querySelectorAll('.q').forEach(q => {
+    const answered = (q.dataset.answered === '1');
+    const correct = (q.dataset.correct === '1');
+    q.style.display = (!answered || !correct) ? '' : 'none';
+  });
+}
+
+function showAllQuestions(){
+  document.querySelectorAll('.q').forEach(q => q.style.display = '');
+}
+
+// init flags
+(function init(){
+  document.querySelectorAll('.q').forEach(q => { q.dataset.answered = '0'; q.dataset.correct = '0'; });
+  updateScoreUI();
+})();
+
+// filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    showAllQuestions();
+    setFilter(btn.dataset.filter);
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+// top controls
+document.getElementById('btnReset').addEventListener('click', () => {
+  if(confirm('全てリセットします。OK？')) resetAll();
+});
+
+document.getElementById('btnTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+document.getElementById('btnAll').addEventListener('click', () => {
+  showAllQuestions();
+  setFilter('all');
+});
+
+document.getElementById('btnWrong').addEventListener('click', () => {
+  setFilter('all');
+  showWrongOnly();
+});
+</script>
+</body>
+</html>

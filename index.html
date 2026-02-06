@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>数学的思考とは何か｜準備問題集（第1〜5回）</title>
+<style>
+:root{
+  --bg:#f4f6f9;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#6b7280;
+  --border:#e5e7eb;
+  --shadow:0 10px 30px rgba(0,0,0,.08);
+  --radius:16px;
+
+  --primary:#1a237e;
+  --primary2:#3949ab;
+  --accent:#c62828;
+
+  --ok:#2e7d32;
+  --okbg:#e8f5e9;
+  --ng:#c62828;
+  --ngbg:#ffebee;
+
+  --chip:#eef2ff;
+  --chip2:#f1f5f9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+  line-height:1.75;
+}
+
+/* ===== Topbar ===== */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(244,246,249,.86);
+  backdrop-filter:saturate(140%) blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-inner{
+  max-width:980px;
+  margin:0 auto;
+  padding:10px 14px;
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+}
+.brand{display:flex; gap:10px; align-items:center; min-width:0;}
+.badge{
+  width:36px; height:36px; border-radius:12px;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff; font-weight:900;
+  display:grid; place-items:center;
+  box-shadow:0 8px 18px rgba(26,35,126,.25);
+}
+.brand-title{min-width:0;}
+.brand-title .t1{font-weight:900; color:var(--primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.brand-title .t2{font-size:.9em; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+
+.actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end;}
+.btn{
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:999px;
+  padding:8px 12px;
+  font-size:.92em;
+  cursor:pointer;
+  transition:transform .05s, background .2s, box-shadow .2s, opacity .2s;
+  box-shadow:0 1px 0 rgba(0,0,0,.03);
+  text-decoration:none;
+  color:inherit;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.btn:hover{background:#fafafa}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--primary); border-color:transparent; color:#fff;}
+.btn.primary:hover{background:#0d154f}
+.btn.danger{background:var(--accent); border-color:transparent; color:#fff;}
+.btn.danger:hover{background:#b71c1c}
+.btn:disabled{opacity:.55; cursor:not-allowed; transform:none;}
+
+.progress-wrap{display:flex; align-items:center; gap:10px; min-width:220px;}
+.progress{
+  height:10px; width:180px; max-width:260px;
+  background:#e5e7eb; border-radius:999px; overflow:hidden;
+}
+.progress > div{
+  height:100%; width:0%;
+  background:linear-gradient(90deg,var(--primary2),var(--accent));
+}
+.progress-label{width:64px; text-align:right; font-size:.85em; color:var(--muted)}
+
+/* ===== Layout ===== */
+.container{max-width:980px; margin:0 auto; padding:16px 14px 72px;}
+.hero{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px 18px 14px;
+  margin:14px 0 16px;
+}
+.hero h1{
+  margin:0 0 8px;
+  font-size:1.65em;
+  color:var(--primary);
+}
+.hero p{margin:0; color:var(--muted)}
+
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+.chip{
+  background:var(--chip2);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:6px 10px;
+  font-size:.9em;
+  color:#374151;
+}
+.chip strong{color:var(--primary)}
+
+/* Filter row */
+.filterbar{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin:12px 0 14px;
+}
+.filter-btn{
+  border:1px solid var(--border);
+  background:#fff;
+  border-radius:999px;
+  padding:7px 10px;
+  font-size:.9em;
+  cursor:pointer;
+  transition:background .2s, border-color .2s;
+}
+.filter-btn:hover{background:#fafafa}
+.filter-btn.active{
+  background:var(--chip);
+  border-color:#c7d2fe;
+  color:#1f2937;
+  font-weight:900;
+}
+
+/* ===== Sections / Questions ===== */
+.section{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:0 6px 18px rgba(0,0,0,.05);
+  margin-bottom:16px;
+  overflow:hidden;
+}
+.section-head{
+  padding:14px 16px;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(135deg, rgba(26,35,126,.07), rgba(57,73,171,.05));
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  justify-content:space-between;
+}
+.section-head h2{
+  margin:0;
+  font-size:1.18em;
+  color:#0f172a;
+}
+.section-head .meta{
+  color:var(--muted);
+  font-size:.92em;
+  margin-top:2px;
+}
+.section-score{
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:6px 10px;
+  font-size:.9em;
+  color:#111827;
+  white-space:nowrap;
+}
+.section-body{padding:14px 16px 6px;}
+
+.q{
+  padding:14px 0;
+  border-bottom:1px dashed #edf2f7;
+}
+.q:last-child{border-bottom:none}
+
+.q-title{
+  font-weight:900;
+  margin:0 0 10px;
+  font-size:1.03em;
+}
+.options{display:flex; flex-direction:column; gap:9px;}
+.option{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  padding:10px 12px;
+  border:2px solid #e5e7eb;
+  border-radius:12px;
+  cursor:pointer;
+  background:#fff;
+  transition:transform .04s, border-color .2s, background .2s;
+}
+.option:hover{background:#fafafa; border-color:#cbd5e1}
+.option:active{transform:translateY(1px)}
+.option input{margin-top:2px; transform:scale(1.15)}
+.option .txt{flex:1}
+
+.controls{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.check-btn{
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  padding:8px 14px;
+  border-radius:999px;
+  font-weight:900;
+  cursor:pointer;
+}
+.check-btn:hover{opacity:.92}
+.small{font-size:.9em; color:var(--muted);}
+
+.feedback{
+  margin-top:10px;
+  padding:12px 12px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  display:none;
+}
+.feedback.correct{display:block; background:var(--okbg); border-color:#c8e6c9; color:var(--ok)}
+.feedback.wrong{display:block; background:var(--ngbg); border-color:#ffcdd2; color:var(--ng)}
+.feedback strong{display:block; margin-bottom:4px; color:inherit}
+.feedback .explain{color:#1f2937}
+
+/* Completion card */
+.done{
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff;
+  border-radius:22px;
+  padding:20px 18px;
+  margin-top:14px;
+  display:none;
+  box-shadow:0 12px 30px rgba(26,35,126,.25);
+}
+.done h3{margin:0 0 6px; font-size:1.25em}
+.done p{margin:0; opacity:.92}
+
+/* Floating score pill */
+.float-score{
+  position:fixed;
+  right:14px;
+  bottom:14px;
+  z-index:60;
+  background:rgba(17,24,39,.92);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;
+  padding:10px 14px;
+  box-shadow:0 10px 24px rgba(0,0,0,.22);
+  display:flex;
+  gap:10px;
+  align-items:center;
+  backdrop-filter:saturate(140%) blur(8px);
+}
+.float-score .big{font-weight:900}
+.float-score .muted{opacity:.85; font-size:.9em}
+
+@media (max-width: 720px){
+  .progress-wrap{display:none}
+  .float-score{left:14px; right:14px; justify-content:space-between}
+}
+</style>
+</head>
+
+<body>
+  <div class="topbar" role="banner" aria-label="上部ナビゲーション">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="badge" aria-hidden="true">Σ</div>
+        <div class="brand-title">
+          <div class="t1">準備問題集（第1〜5回）</div>
+          <div class="t2">各回4問｜概念を「言葉で」チェック</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap" aria-label="進捗">
+        <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+        <div class="progress-label" id="barLabel">0/20</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="button" id="btnAll">全部表示</button>
+        <button class="btn" type="button" id="btnWrong">未正解だけ</button>
+        <button class="btn" type="button" id="btnTop">トップ</button>
+        <button class="btn danger" type="button" id="btnReset">リセット</button>
+        <button class="btn primary" type="button" id="btnNext" disabled title="全問解き終わると進めます">次の問題へ ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="hero" id="top">
+      <h1>数学的思考とは何か｜準備問題集（第1〜5回）</h1>
+      <p>計算よりも「何を言っているか」。1問ずつ <b>解答する</b> を押すと判定と解説が出ます。</p>
+      <div class="chips">
+        <div class="chip"><strong>全20問</strong>（5回×4問）</div>
+        <div class="chip">目標：<strong>15/20</strong> 以上ならかなり安心</div>
+        <div class="chip">コツ：迷ったら「定義」「利点」「弱点」を言葉にする</div>
+      </div>
+
+      <div class="filterbar" aria-label="表示フィルター">
+        <button class="filter-btn active" data-filter="all" type="button">全部</button>
+        <button class="filter-btn" data-filter="1" type="button">第1回</button>
+        <button class="filter-btn" data-filter="2" type="button">第2回</button>
+        <button class="filter-btn" data-filter="3" type="button">第3回</button>
+        <button class="filter-btn" data-filter="4" type="button">第4回</button>
+        <button class="filter-btn" data-filter="5" type="button">第5回</button>
+      </div>
+
+      <div class="done" id="doneCard">
+        <h3>🎉 全問おつかれ！</h3>
+        <p id="doneText">スコアを集計しました。次の問題へ進めます。</p>
+      </div>
+    </div>
+
+    <!-- ========== Lecture 1 ========== -->
+    <section class="section" data-lecture="1" id="lec1">
+      <div class="section-head">
+        <div>
+          <h2>第1回：抽象性と変数</h2>
+          <div class="meta">抽象化＝共通構造を取り出す／変数＝一般性を担う</div>
+        </div>
+        <div class="section-score" id="secScore1">0/4</div>
+      </div>
+      <div class="section-body">
+        <div class="q" data-qid="1-1" data-ans="b">
+          <p class="q-title">Q1. 数学における「抽象化」とは？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q1" value="a"><span class="txt">難しくすること</span></label>
+            <label class="option"><input type="radio" name="q1" value="b"><span class="txt">共通構造を取り出すこと</span></label>
+            <label class="option"><input type="radio" name="q1" value="c"><span class="txt">数字を増やすこと</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：共通性・構造</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">抽象化は、違いを捨てて「同じ形」を抜き出す操作。だから別々の現象でも同じ道具で扱える。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 惜しい！</strong><div class="explain">抽象化の目的は「難しくする」ではなく、共通点だけ残して一般化すること。</div></div>
+        </div>
+
+        <div class="q" data-qid="1-2" data-ans="a">
+          <p class="q-title">Q2. 変数 x の本質的役割は？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q2" value="a"><span class="txt">あらゆる値を代表する</span></label>
+            <label class="option"><input type="radio" name="q2" value="b"><span class="txt">未知の数を隠す</span></label>
+            <label class="option"><input type="radio" name="q2" value="c"><span class="txt">仮の数字</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：一般性・代表</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">変数は「この1個」に固定しないための装置。一般的な立場をつくる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">“未知を隠す”も一部あるけど本質は「どんな値でも」扱うために代表させること。</div></div>
+        </div>
+
+        <div class="q" data-qid="1-3" data-ans="c">
+          <p class="q-title">Q3. 抽象化によって可能になることは？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q3" value="a"><span class="txt">計算が速くなる</span></label>
+            <label class="option"><input type="radio" name="q3" value="b"><span class="txt">数が減る</span></label>
+            <label class="option"><input type="radio" name="q3" value="c"><span class="txt">異なる現象を同じ枠組みで扱える</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：転用・統一</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">共通構造が見えると「同じ理屈」を別の場所へ移植できる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">抽象化のゴールは計算速度より「いろんな現象を一つの枠で説明」できること。</div></div>
+        </div>
+
+        <div class="q" data-qid="1-4" data-ans="b">
+          <p class="q-title">Q4. 次のうち「抽象化ではない」ものは？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q4" value="a"><span class="txt">三角形の共通性を考える</span></label>
+            <label class="option"><input type="radio" name="q4" value="b"><span class="txt">個々の事例を細かく区別する</span></label>
+            <label class="option"><input type="radio" name="q4" value="c"><span class="txt">公式として一般化する</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：細部 vs 共通</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">細かい違いに分けるのは“分類”。抽象化は逆に「同じ」を拾う。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">抽象化は共通点に寄る操作。細部の区別は抽象化と逆方向。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Lecture 2 ========== -->
+    <section class="section" data-lecture="2" id="lec2">
+      <div class="section-head">
+        <div>
+          <h2>第2回：変数と応用</h2>
+          <div class="meta">現実→モデル化→予測／パラメータで条件を調整</div>
+        </div>
+        <div class="section-score" id="secScore2">0/4</div>
+      </div>
+      <div class="section-body">
+        <div class="q" data-qid="2-1" data-ans="c">
+          <p class="q-title">Q5. 現実を数式化する最大の利点は？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q5" value="a"><span class="txt">見た目が整う</span></label>
+            <label class="option"><input type="radio" name="q5" value="b"><span class="txt">計算が楽</span></label>
+            <label class="option"><input type="radio" name="q5" value="c"><span class="txt">一般的な予測が可能</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：モデル・予測</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">数式は「条件が変わっても使える説明書」になり、未来の予測ができる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">見た目や計算の楽さは副次的。狙いは一般化して予測できること。</div></div>
+        </div>
+
+        <div class="q" data-qid="2-2" data-ans="b">
+          <p class="q-title">Q6. パラメータとは何か？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q6" value="a"><span class="txt">定数</span></label>
+            <label class="option"><input type="radio" name="q6" value="b"><span class="txt">状況を決める変数</span></label>
+            <label class="option"><input type="radio" name="q6" value="c"><span class="txt">結果</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：条件・設定</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">条件を動かすつまみ。値を変えると“別の状況”を表せる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">定数に見えることもあるが、役割は「条件を決める可変な要素」。</div></div>
+        </div>
+
+        <div class="q" data-qid="2-3" data-ans="a">
+          <p class="q-title">Q7. 変数を使うことで得られる視点は？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q7" value="a"><span class="txt">状況の一般化</span></label>
+            <label class="option"><input type="radio" name="q7" value="b"><span class="txt">個別化</span></label>
+            <label class="option"><input type="radio" name="q7" value="c"><span class="txt">感覚的理解</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：一般形</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">“このときだけ”を抜け出して、一般形で議論できるようになる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">変数は個別を越えるための道具。感覚よりも一般性が主役。</div></div>
+        </div>
+
+        <div class="q" data-qid="2-4" data-ans="c">
+          <p class="q-title">Q8. 数式化の弱点として正しいものは？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q8" value="a"><span class="txt">正確すぎる</span></label>
+            <label class="option"><input type="radio" name="q8" value="b"><span class="txt">客観的すぎる</span></label>
+            <label class="option"><input type="radio" name="q8" value="c"><span class="txt">モデル化の前提に依存する</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：仮定・範囲</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">モデルは“切り取り”。前提がズレると予測もズレる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">問題は客観性ではなく「どこまでを現実とみなすか」という前提の依存。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Lecture 3 ========== -->
+    <section class="section" data-lecture="3" id="lec3">
+      <div class="section-head">
+        <div>
+          <h2>第3回：力学とベクトル</h2>
+          <div class="meta">ベクトル＝大きさ＋向き／運動を統一的に扱う</div>
+        </div>
+        <div class="section-score" id="secScore3">0/4</div>
+      </div>
+      <div class="section-body">
+        <div class="q" data-qid="3-1" data-ans="a">
+          <p class="q-title">Q9. ベクトルが表すものは？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q9" value="a"><span class="txt">大きさと向き</span></label>
+            <label class="option"><input type="radio" name="q9" value="b"><span class="txt">距離のみ</span></label>
+            <label class="option"><input type="radio" name="q9" value="c"><span class="txt">速さのみ</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：方向</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">向きが入ると、力・速度・変位などを同じ器で扱える。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">距離や速さはスカラー（向きなし）。ベクトルは向きまで持つ。</div></div>
+        </div>
+
+        <div class="q" data-qid="3-2" data-ans="c">
+          <p class="q-title">Q10. 力学を数学で扱う理由は？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q10" value="a"><span class="txt">記号が好き</span></label>
+            <label class="option"><input type="radio" name="q10" value="b"><span class="txt">難しいから</span></label>
+            <label class="option"><input type="radio" name="q10" value="c"><span class="txt">普遍的法則を得るため</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：普遍・共通構造</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">個別の現象を超えて「同じ法則」を引っ張り出すために数学が必要。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">目的は難しさではなく、自然の共通構造（普遍法則）を掴むこと。</div></div>
+        </div>
+
+        <div class="q" data-qid="3-3" data-ans="b">
+          <p class="q-title">Q11. ベクトル表現の利点は？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q11" value="a"><span class="txt">見やすい</span></label>
+            <label class="option"><input type="radio" name="q11" value="b"><span class="txt">運動を統一的に扱える</span></label>
+            <label class="option"><input type="radio" name="q11" value="c"><span class="txt">数が減る</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：統一</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">向きの情報を保ったまま、同じ計算ルールで運動を扱える。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">見やすさは副次的。肝は「同じ枠組みで運動を記述」できること。</div></div>
+        </div>
+
+        <div class="q" data-qid="3-4" data-ans="a">
+          <p class="q-title">Q12. 力をベクトルとして扱わないと何が困る？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q12" value="a"><span class="txt">方向の情報が失われる</span></label>
+            <label class="option"><input type="radio" name="q12" value="b"><span class="txt">数が増える</span></label>
+            <label class="option"><input type="radio" name="q12" value="c"><span class="txt">記号が複雑</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：向きが本質</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">力は「どっちへ押すか」が重要。方向が消えると同じ力でも別物になる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">困るのは記号より、方向情報が消えて現象の記述が崩れること。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Lecture 4 ========== -->
+    <section class="section" data-lecture="4" id="lec4">
+      <div class="section-head">
+        <div>
+          <h2>第4回：記号と形式</h2>
+          <div class="meta">記号＝思考の固定／形式化＝共有できる推論</div>
+        </div>
+        <div class="section-score" id="secScore4">0/4</div>
+      </div>
+      <div class="section-body">
+        <div class="q" data-qid="4-1" data-ans="b">
+          <p class="q-title">Q13. 記号化の最大の利点は？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q13" value="a"><span class="txt">見た目が整う</span></label>
+            <label class="option"><input type="radio" name="q13" value="b"><span class="txt">思考を正確に保つ</span></label>
+            <label class="option"><input type="radio" name="q13" value="c"><span class="txt">暗記しやすい</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：ブレ防止</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">記号は思考を“固定”する。言葉のあいまいさを減らして推論を保つ。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">見た目はおまけ。本命は「推論の精度と共有性」を上げること。</div></div>
+        </div>
+
+        <div class="q" data-qid="4-2" data-ans="a">
+          <p class="q-title">Q14. 0 が革命的だった理由は？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q14" value="a"><span class="txt">操作対象になった</span></label>
+            <label class="option"><input type="radio" name="q14" value="b"><span class="txt">何も表さない</span></label>
+            <label class="option"><input type="radio" name="q14" value="c"><span class="txt">計算が不要</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：対象化</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">「無」を“数として計算できるもの”にしたことで、体系が一気に強くなった。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">0は“何もない”以上の意味を持つ。計算できる対象にしたのが革命。</div></div>
+        </div>
+
+        <div class="q" data-qid="4-3" data-ans="c">
+          <p class="q-title">Q15. 形式化の目的は？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q15" value="a"><span class="txt">難解にする</span></label>
+            <label class="option"><input type="radio" name="q15" value="b"><span class="txt">人を排除する</span></label>
+            <label class="option"><input type="radio" name="q15" value="c"><span class="txt">誰でも同じ推論を可能にする</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：共有可能</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">形式化は“再現可能な推論”を作る。誰がやっても同じ結論になる道筋。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">形式化の狙いは排除ではなく、推論の透明性と再現性。</div></div>
+        </div>
+
+        <div class="q" data-qid="4-4" data-ans="b">
+          <p class="q-title">Q16. 記号に頼りすぎる危険性は？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q16" value="a"><span class="txt">正確すぎる</span></label>
+            <label class="option"><input type="radio" name="q16" value="b"><span class="txt">意味を忘れる</span></label>
+            <label class="option"><input type="radio" name="q16" value="c"><span class="txt">見やすい</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：記号と意味</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">記号が回り始めると“何を表してたか”が置き去りになりがち。意味に帰るのが大事。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">危険は「見やすさ」ではなく、記号操作だけが独り歩きすること。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== Lecture 5 ========== -->
+    <section class="section" data-lecture="5" id="lec5">
+      <div class="section-head">
+        <div>
+          <h2>第5回：数の一般化</h2>
+          <div class="meta">数の拡張＝新しい操作を可能にする／実数＝連続量</div>
+        </div>
+        <div class="section-score" id="secScore5">0/4</div>
+      </div>
+      <div class="section-body">
+        <div class="q" data-qid="5-1" data-ans="c">
+          <p class="q-title">Q17. 数が拡張され続ける理由は？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q17" value="a"><span class="txt">好奇心</span></label>
+            <label class="option"><input type="radio" name="q17" value="b"><span class="txt">難問対策</span></label>
+            <label class="option"><input type="radio" name="q17" value="c"><span class="txt">新しい操作を可能にするため</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：必要→拡張</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">「この計算をしたい」が先にあって、できるように数の世界が広がる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">好奇心もあるけど、根は「操作の必要性」。計算の穴を埋めるために拡張される。</div></div>
+        </div>
+
+        <div class="q" data-qid="5-2" data-ans="b">
+          <p class="q-title">Q18. 実数の重要性は？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q18" value="a"><span class="txt">無限だから</span></label>
+            <label class="option"><input type="radio" name="q18" value="b"><span class="txt">連続量を扱える</span></label>
+            <label class="option"><input type="radio" name="q18" value="c"><span class="txt">記号が多い</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：連続</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">長さ・時間など“途切れない量”を扱うのに実数の連続性が効く。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">無限は自然数にもある。実数の強みは「間を埋める」連続性。</div></div>
+        </div>
+
+        <div class="q" data-qid="5-3" data-ans="a">
+          <p class="q-title">Q19. 数を「操作」と見る視点の利点は？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q19" value="a"><span class="txt">数体系を統一できる</span></label>
+            <label class="option"><input type="radio" name="q19" value="b"><span class="txt">計算が速い</span></label>
+            <label class="option"><input type="radio" name="q19" value="c"><span class="txt">暗記不要</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：構造</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">“数＝モノ”より“数＝ふるまい”で見ると、違う数体系も同じ骨格で理解できる。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">速さや暗記より、数を構造として見て統一的に理解できるのが強み。</div></div>
+        </div>
+
+        <div class="q" data-qid="5-4" data-ans="b">
+          <p class="q-title">Q20. 現代数学の数観として最も近いものは？</p>
+          <div class="options">
+            <label class="option"><input type="radio" name="q20" value="a"><span class="txt">物の個数</span></label>
+            <label class="option"><input type="radio" name="q20" value="b"><span class="txt">ルールの集合</span></label>
+            <label class="option"><input type="radio" name="q20" value="c"><span class="txt">記号遊び</span></label>
+          </div>
+          <div class="controls"><button class="check-btn" type="button" onclick="check(this)">解答する</button><span class="small">キーワード：公理・ルール</span></div>
+          <div class="feedback" data-explain="correct"><strong>✅ 正解！</strong><div class="explain">数は“ふるまいの体系”。公理や演算ルールのまとまりとして捉える。</div></div>
+          <div class="feedback" data-explain="wrong"><strong>❌ 不正解。</strong><div class="explain">個数は出発点。現代は「どんなルールで動くか（構造）」が中心。</div></div>
+        </div>
+      </div>
+    </section>
+
+    <div style="height:12px"></div>
+  </div>
+
+  <div class="float-score" aria-label="現在スコア">
+    <div>
+      <div class="big" id="scoreNow">0/20</div>
+      <div class="muted" id="scoreHint">まずは第1回からどうぞ</div>
+    </div>
+    <button class="btn" type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})">▲</button>
+  </div>
+
+<script>
+const TOTAL = 20;
+
+function getSelectedValue(qEl){
+  const name = qEl.querySelector('input[type="radio"]')?.name;
+  if(!name) return null;
+  const checked = qEl.querySelector(`input[name="${CSS.escape(name)}"]:checked`);
+  return checked ? checked.value : null;
+}
+
+function lockQuestion(qEl){
+  qEl.querySelectorAll('input[type="radio"]').forEach(i => i.disabled = true);
+  const btn = qEl.querySelector('.check-btn');
+  if(btn){
+    btn.disabled = true;
+    btn.style.opacity = .55;
+    btn.style.cursor = 'not-allowed';
+  }
+}
+
+function showFeedback(qEl, ok){
+  const fbOk = qEl.querySelector('.feedback[data-explain="correct"]');
+  const fbNg = qEl.querySelector('.feedback[data-explain="wrong"]');
+  if(ok){
+    fbOk.classList.add('correct');
+    fbNg.classList.remove('wrong');
+  }else{
+    fbNg.classList.add('wrong');
+    fbOk.classList.remove('correct');
+  }
+}
+
+function updateScoreUI(){
+  const answered = document.querySelectorAll('.q[data-answered="1"]').length;
+  const correct = document.querySelectorAll('.q[data-correct="1"]').length;
+
+  const pct = Math.round((answered / TOTAL) * 100);
+  document.getElementById('bar').style.width = pct + '%';
+  document.getElementById('barLabel').textContent = `${correct}/${TOTAL}`;
+  document.getElementById('scoreNow').textContent = `${correct}/${TOTAL}`;
+
+  const hint = document.getElementById('scoreHint');
+  if(answered === 0){
+    hint.textContent = 'まずは第1回からどうぞ';
+  }else if(answered < TOTAL){
+    hint.textContent = `進捗 ${answered}/${TOTAL}（未回答が${TOTAL-answered}問）`;
+  }else{
+    if(correct >= 18) hint.textContent = 'かなり強い。安心して試験へ 🧠✨';
+    else if(correct >= 15) hint.textContent = '合格圏。弱点だけ戻って補強！';
+    else if(correct >= 12) hint.textContent = 'あと一歩。間違えた回を復習！';
+    else hint.textContent = 'ここから伸びる。第1〜2回を重点復習！';
+  }
+
+  [1,2,3,4,5].forEach(n => {
+    const sec = document.querySelector(`.section[data-lecture="${n}"]`);
+    if(!sec) return;
+    const qs = sec.querySelectorAll('.q');
+    let secCorrect = 0;
+    qs.forEach(q => { if(q.dataset.correct === '1') secCorrect++; });
+    const el = document.getElementById(`secScore${n}`);
+    if(el) el.textContent = `${secCorrect}/4`;
+  });
+
+  const btnNext = document.getElementById('btnNext');
+  const doneCard = document.getElementById('doneCard');
+  const doneText = document.getElementById('doneText');
+
+  if(answered === TOTAL){
+    btnNext.disabled = false;
+    btnNext.title = '次の問題（mondai2.html）へ進みます';
+    doneCard.style.display = 'block';
+    doneText.textContent = `スコア：${correct}/${TOTAL}。次の問題へ進めます。`;
+  }
+}
+
+function check(btn){
+  const qEl = btn.closest('.q');
+  if(!qEl || qEl.dataset.answered === '1') return;
+
+  const selected = getSelectedValue(qEl);
+  if(!selected){
+    btn.textContent = '選択してね';
+    setTimeout(()=> btn.textContent = '解答する', 700);
+    return;
+  }
+
+  const ans = qEl.dataset.ans;
+  const ok = (selected === ans);
+
+  qEl.dataset.answered = '1';
+  qEl.dataset.correct = ok ? '1' : '0';
+
+  showFeedback(qEl, ok);
+  lockQuestion(qEl);
+  updateScoreUI();
+}
+
+function resetAll(){
+  document.querySelectorAll('.q').forEach(q => {
+    q.dataset.answered = '0';
+    q.dataset.correct = '0';
+    q.querySelectorAll('input[type="radio"]').forEach(i => {
+      i.checked = false;
+      i.disabled = false;
+    });
+    q.querySelectorAll('.feedback').forEach(fb => fb.classList.remove('correct','wrong'));
+    const btn = q.querySelector('.check-btn');
+    if(btn){
+      btn.disabled = false;
+      btn.style.opacity = 1;
+      btn.style.cursor = 'pointer';
+      btn.textContent = '解答する';
+    }
+  });
+  updateScoreUI();
+}
+
+function setFilter(filter){
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.filter-btn[data-filter="${filter}"]`)?.classList.add('active');
+
+  document.querySelectorAll('.section').forEach(sec => {
+    const lec = sec.dataset.lecture;
+    sec.style.display = (filter === 'all' || filter === lec) ? '' : 'none';
+  });
+}
+
+function showWrongOnly(){
+  document.querySelectorAll('.q').forEach(q => {
+    const answered = (q.dataset.answered === '1');
+    const correct = (q.dataset.correct === '1');
+    q.style.display = (!answered || !correct) ? '' : 'none';
+  });
+}
+
+function showAllQuestions(){
+  document.querySelectorAll('.q').forEach(q => q.style.display = '');
+}
+
+(function init(){
+  document.querySelectorAll('.q').forEach(q => { q.dataset.answered = '0'; q.dataset.correct = '0'; });
+  updateScoreUI();
+})();
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    showAllQuestions();
+    setFilter(btn.dataset.filter);
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+document.getElementById('btnReset').addEventListener('click', () => {
+  if(confirm('全てリセットします。OK？')) resetAll();
+});
+document.getElementById('btnTop').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+document.getElementById('btnAll').addEventListener('click', () => {
+  showAllQuestions();
+  setFilter('all');
+});
+document.getElementById('btnWrong').addEventListener('click', () => {
+  setFilter('all');
+  showWrongOnly();
+});
+
+document.getElementById('btnNext').addEventListener('click', () => {
+  if(document.getElementById('btnNext').disabled) return;
+  window.location.href = 'mondai2.html';
+});
+</script>
+</body>
+</html>
